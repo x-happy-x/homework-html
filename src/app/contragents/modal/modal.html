@@ -1,0 +1,99 @@
+<div
+  data-element="modal"
+  tabindex="-1"
+  aria-hidden="true"
+  aria-labelledby="contragent-modal-title"
+  class="fixed left-0 right-0 top-0 z-50 hidden h-[calc(100%-1rem)] max-h-full w-full items-center justify-center overflow-y-auto overflow-x-hidden md:inset-0"
+>
+  <div class="relative max-h-full w-full max-w-lg p-4">
+    <div class="contragent-modal__panel relative rounded-lg bg-white shadow">
+      <div class="border-b border-gray-200 px-6 py-4">
+        <h2 id="contragent-modal-title" class="text-xl font-semibold text-gray-900">Контрагент</h2>
+      </div>
+
+      <form data-element="form" class="space-y-4 p-6" novalidate>
+        <div>
+          <label for="contragent-name" class="mb-2 block text-sm font-medium text-gray-900">Наименование</label>
+          <input
+            data-field="name"
+            type="text"
+            id="contragent-name"
+            name="name"
+            required
+            autocomplete="organization"
+            placeholder="ООО «Компания»"
+            class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 placeholder-gray-400 focus:border-blue-500 focus:ring-blue-500"
+          >
+        </div>
+
+        <div>
+          <label for="contragent-inn" class="mb-2 block text-sm font-medium text-gray-900">ИНН</label>
+          <input
+            data-field="inn"
+            type="text"
+            id="contragent-inn"
+            name="inn"
+            required
+            inputmode="numeric"
+            minlength="11"
+            maxlength="11"
+            pattern="[0-9]{11}"
+            placeholder="11 цифр"
+            aria-describedby="contragent-inn-error"
+            class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 placeholder-gray-400 focus:border-blue-500 focus:ring-blue-500"
+          >
+          <p data-error="inn" id="contragent-inn-error" class="mt-1 hidden text-xs text-red-600"></p>
+        </div>
+
+        <div>
+          <label for="contragent-address" class="mb-2 block text-sm font-medium text-gray-900">Адрес</label>
+          <input
+            data-field="address"
+            type="text"
+            id="contragent-address"
+            name="address"
+            required
+            autocomplete="street-address"
+            placeholder="Город, улица, дом"
+            class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 placeholder-gray-400 focus:border-blue-500 focus:ring-blue-500"
+          >
+        </div>
+
+        <div>
+          <label for="contragent-kpp" class="mb-2 block text-sm font-medium text-gray-900">КПП</label>
+          <input
+            data-field="kpp"
+            type="text"
+            id="contragent-kpp"
+            name="kpp"
+            required
+            inputmode="numeric"
+            minlength="9"
+            maxlength="9"
+            pattern="[0-9]{9}"
+            placeholder="9 цифр"
+            aria-describedby="contragent-kpp-error"
+            class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 placeholder-gray-400 focus:border-blue-500 focus:ring-blue-500"
+          >
+          <p data-error="kpp" id="contragent-kpp-error" class="mt-1 hidden text-xs text-red-600"></p>
+        </div>
+
+        <div class="flex justify-end gap-3 pt-2">
+          <button
+            data-action="cancel"
+            type="button"
+            class="rounded-lg border border-gray-200 bg-white px-5 py-2.5 text-sm font-medium text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-4 focus:ring-gray-100"
+          >
+            Отменить
+          </button>
+          <button
+            type="submit"
+            class="rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-800 focus:outline-none focus:ring-4 focus:ring-blue-300"
+          >
+            Сохранить
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

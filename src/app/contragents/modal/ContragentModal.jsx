@@ -1,4 +1,5 @@
-import { forwardRef, useEffect, useRef, useState } from 'react';
+import { forwardRef, useEffect, useRef } from 'react';
+import { Field, Form } from 'react-final-form';
 import styles from './ContragentModal.module.css';
 
 const emptyValues = {
@@ -8,24 +9,29 @@ const emptyValues = {
   kpp: '',
 };
 
+const required = (message) => (value) => (value?.trim() ? undefined : message);
+const exactDigits = (length, message) => (value) => (
+  new RegExp(`^\\d{${length}}$`).test(value) ? undefined : message
+);
+
+const validateName = required('Укажите наименование');
+const validateInn = exactDigits(11, 'ИНН должен содержать ровно 11 цифр');
+const validateAddress = required('Укажите адрес');
+const validateKpp = exactDigits(9, 'КПП должен содержать ровно 9 цифр');
+
+const getInitialValues = (contragent) => (contragent ? {
+  name: contragent.name,
+  inn: contragent.inn,
+  address: contragent.address,
+  kpp: contragent.kpp,
+} : emptyValues);
+
+const visibleError = (meta) => (
+  meta.touched || meta.submitFailed ? meta.error : undefined
+);
+
 export function ContragentModal({ isOpen, contragent, onSave, onCancel }) {
-  const [values, setValues] = useState(emptyValues);
-  const [errors, setErrors] = useState({});
   const nameInputRef = useRef(null);
-
-  useEffect(() => {
-    if (!isOpen) {
-      return;
-    }
-
-    setValues(contragent ? {
-      name: contragent.name,
-      inn: contragent.inn,
-      address: contragent.address,
-      kpp: contragent.kpp,
-    } : emptyValues);
-    setErrors({});
-  }, [contragent, isOpen]);
 
   useEffect(() => {
     if (isOpen) {
@@ -37,49 +43,12 @@ export function ContragentModal({ isOpen, contragent, onSave, onCancel }) {
     return null;
   }
 
-  const changeField = (event) => {
-    const { name, value } = event.target;
-    setValues((currentValues) => ({ ...currentValues, [name]: value }));
-    setErrors((currentErrors) => ({ ...currentErrors, [name]: '' }));
-  };
-
-  const validate = () => {
-    const nextErrors = {};
-
-    if (!values.name.trim()) {
-      nextErrors.name = 'Укажите наименование';
-    }
-
-    if (!/^\d{11}$/.test(values.inn)) {
-      nextErrors.inn = 'ИНН должен содержать ровно 11 цифр';
-    }
-
-    if (!values.address.trim()) {
-      nextErrors.address = 'Укажите адрес';
-    }
-
-    if (!/^\d{9}$/.test(values.kpp)) {
-      nextErrors.kpp = 'КПП должен содержать ровно 9 цифр';
-    }
-
-    setErrors(nextErrors);
-    return Object.keys(nextErrors).length === 0;
-  };
-
-  const submit = (event) => {
-    event.preventDefault();
-
-    if (!validate()) {
-      return;
-    }
-
-    onSave({
-      name: values.name.trim(),
-      inn: values.inn,
-      address: values.address.trim(),
-      kpp: values.kpp,
-    });
-  };
+  const submit = (values) => onSave({
+    name: values.name.trim(),
+    inn: values.inn,
+    address: values.address.trim(),
+    kpp: values.kpp,
+  });
 
   return (
     <div className={styles.backdrop}>
@@ -93,66 +62,80 @@ export function ContragentModal({ isOpen, contragent, onSave, onCancel }) {
           <h2 id="contragent-modal-title">Контрагент</h2>
         </header>
 
-        <form className={styles.form} onSubmit={submit} noValidate>
-          <Field
-            ref={nameInputRef}
-            id="contragent-name"
-            label="Наименование"
-            name="name"
-            value={values.name}
-            error={errors.name}
-            placeholder="ООО «Компания»"
-            autoComplete="organization"
-            onChange={changeField}
-          />
-          <Field
-            id="contragent-inn"
-            label="ИНН"
-            name="inn"
-            value={values.inn}
-            error={errors.inn}
-            placeholder="11 цифр"
-            inputMode="numeric"
-            maxLength="11"
-            onChange={changeField}
-          />
-          <Field
-            id="contragent-address"
-            label="Адрес"
-            name="address"
-            value={values.address}
-            error={errors.address}
-            placeholder="Город, улица, дом"
-            autoComplete="street-address"
-            onChange={changeField}
-          />
-          <Field
-            id="contragent-kpp"
-            label="КПП"
-            name="kpp"
-            value={values.kpp}
-            error={errors.kpp}
-            placeholder="9 цифр"
-            inputMode="numeric"
-            maxLength="9"
-            onChange={changeField}
-          />
+        <Form
+          initialValues={getInitialValues(contragent)}
+          onSubmit={submit}
+          render={({ handleSubmit, submitting }) => (
+            <form className={styles.form} onSubmit={handleSubmit} noValidate>
+              <Field name="name" validate={validateName}>
+                {({ input, meta }) => (
+                  <FormInput
+                    {...input}
+                    ref={nameInputRef}
+                    id="contragent-name"
+                    label="Наименование"
+                    error={visibleError(meta)}
+                    placeholder="ООО «Компания»"
+                    autoComplete="organization"
+                  />
+                )}
+              </Field>
+              <Field name="inn" validate={validateInn}>
+                {({ input, meta }) => (
+                  <FormInput
+                    {...input}
+                    id="contragent-inn"
+                    label="ИНН"
+                    error={visibleError(meta)}
+                    placeholder="11 цифр"
+                    inputMode="numeric"
+                    maxLength="11"
+                  />
+                )}
+              </Field>
+              <Field name="address" validate={validateAddress}>
+                {({ input, meta }) => (
+                  <FormInput
+                    {...input}
+                    id="contragent-address"
+                    label="Адрес"
+                    error={visibleError(meta)}
+                    placeholder="Город, улица, дом"
+                    autoComplete="street-address"
+                  />
+                )}
+              </Field>
+              <Field name="kpp" validate={validateKpp}>
+                {({ input, meta }) => (
+                  <FormInput
+                    {...input}
+                    id="contragent-kpp"
+                    label="КПП"
+                    error={visibleError(meta)}
+                    placeholder="9 цифр"
+                    inputMode="numeric"
+                    maxLength="9"
+                  />
+                )}
+              </Field>
 
-          <div className={styles.actions}>
-            <button type="button" className={styles.cancelButton} onClick={onCancel}>
-              Отменить
-            </button>
-            <button type="submit" className={styles.saveButton}>
-              Сохранить
-            </button>
-          </div>
-        </form>
+              <div className={styles.actions}>
+                <button type="button" className={styles.cancelButton} onClick={onCancel}>
+                  Отменить
+                </button>
+                <button type="submit" className={styles.saveButton} disabled={submitting}>
+                  Сохранить
+                </button>
+              </div>
+            </form>
+          )}
+        />
       </section>
     </div>
   );
 }
 
-const Field = forwardRef(function Field({ id, label, error, ...inputProps }, ref) {
+const FormInput = forwardRef(function FormInput({ id, label, error, ...inputProps }, ref) {
   const errorId = `${id}-error`;
 
   return (

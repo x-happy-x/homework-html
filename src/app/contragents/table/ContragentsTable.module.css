@@ -1,0 +1,114 @@
+.wrapper {
+  position: relative;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  color: #6b7280;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  text-align: left;
+}
+
+.nameColumn {
+  width: 22%;
+}
+
+.innColumn {
+  width: 17%;
+}
+
+.addressColumn {
+  width: 34%;
+}
+
+.kppColumn {
+  width: 17%;
+}
+
+.actionsColumn {
+  width: 10%;
+}
+
+.head {
+  background: #f9fafb;
+  color: #374151;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  text-transform: uppercase;
+}
+
+.head th {
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+}
+
+.row {
+  cursor: pointer;
+  border-bottom: 1px solid #e5e7eb;
+  background: #fff;
+  transition: background-color 150ms ease-in-out;
+}
+
+.row:hover {
+  background: #f9fafb;
+}
+
+.row th,
+.row td {
+  padding: 1rem;
+}
+
+.name {
+  overflow: hidden;
+  color: #111827;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.actions {
+  text-align: right;
+}
+
+.deleteButton {
+  border: 0;
+  background: transparent;
+  color: #dc2626;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 500;
+}
+
+.deleteButton:hover {
+  color: #991b1b;
+  text-decoration: underline;
+}
+
+.deleteButton:focus-visible {
+  border-radius: 0.25rem;
+  outline: 2px solid #fca5a5;
+  outline-offset: 2px;
+}
+
+.empty {
+  padding: 2.5rem 1rem;
+  color: #6b7280;
+  text-align: center;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

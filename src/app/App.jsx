@@ -1,38 +1,21 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { ContragentsTable } from './contragents/table/ContragentsTable';
 import { ContragentModal } from './contragents/modal/ContragentModal';
+import { useContragents } from './contragents/context/ContragentsContext';
 import logo from './logo.png';
 import styles from './App.module.css';
 
-const initialContragents = [
-  {
-    id: 1,
-    name: 'ООО «Альфа»',
-    inn: '77012345678',
-    address: 'г. Москва, ул. Тверская, д. 12',
-    kpp: '770101001',
-  },
-  {
-    id: 2,
-    name: 'АО «Север»',
-    inn: '78123456789',
-    address: 'г. Санкт-Петербург, Невский пр., д. 28',
-    kpp: '781201001',
-  },
-  {
-    id: 3,
-    name: 'ООО «Вектор»',
-    inn: '54098765432',
-    address: 'г. Новосибирск, ул. Ленина, д. 7',
-    kpp: '540901001',
-  },
-];
-
 export function App() {
-  const [contragents, setContragents] = useState(initialContragents);
+  const {
+    contragents,
+    isLoading,
+    error,
+    addContragent,
+    updateContragent,
+    deleteContragent,
+  } = useContragents();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedContragent, setSelectedContragent] = useState(null);
-  const nextId = useRef(Math.max(...initialContragents.map(({ id }) => id)) + 1);
 
   const openCreateModal = () => {
     setSelectedContragent(null);
@@ -49,26 +32,24 @@ export function App() {
     setSelectedContragent(null);
   };
 
-  const saveContragent = (data) => {
-    if (selectedContragent) {
-      setContragents((currentContragents) => currentContragents.map((contragent) => (
-        contragent.id === selectedContragent.id
-          ? { id: selectedContragent.id, ...data }
-          : contragent
-      )));
-    } else {
-      const id = nextId.current;
-      nextId.current += 1;
-      setContragents((currentContragents) => [...currentContragents, { id, ...data }]);
-    }
+  const saveContragent = async (data) => {
+    try {
+      if (selectedContragent) {
+        await updateContragent(selectedContragent.id, data);
+      } else {
+        await addContragent(data);
+      }
 
-    closeModal();
+      closeModal();
+    } catch {
+      // Контекст отображает ошибку, а форма остаётся открытой для повторной попытки.
+    }
   };
 
-  const deleteContragent = (id) => {
-    setContragents((currentContragents) => (
-      currentContragents.filter((contragent) => contragent.id !== id)
-    ));
+  const removeContragent = (id) => {
+    deleteContragent(id).catch(() => {
+      // Сообщение об ошибке отображается из контекста.
+    });
   };
 
   return (
@@ -88,11 +69,16 @@ export function App() {
         </header>
 
         <main className={styles.main}>
-          <ContragentsTable
-            contragents={contragents}
-            onEdit={openEditModal}
-            onDelete={deleteContragent}
-          />
+          {isLoading ? (
+            <p className={styles.message} role="status">Загрузка контрагентов…</p>
+          ) : (
+            <ContragentsTable
+              contragents={contragents}
+              onEdit={openEditModal}
+              onDelete={removeContragent}
+            />
+          )}
+          {error && <p className={styles.error} role="alert">{error}</p>}
         </main>
 
         <footer className={styles.footer}>© 2007-2024 ООО &quot;Логнекс&quot;</footer>

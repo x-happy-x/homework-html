@@ -64,6 +64,22 @@
   flex: 1;
 }
 
+.message,
+.error {
+  margin: 0;
+  padding: 32px 24px;
+  text-align: center;
+}
+
+.message {
+  color: #6b7280;
+}
+
+.error {
+  color: #b91c1c;
+  background: #fef2f2;
+}
+
 .footer {
   margin-top: 2rem;
   padding: 1rem 1.25rem;

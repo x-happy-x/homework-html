@@ -1,1 +1,168 @@
-<h1>Creating the Future...</h1>
+<div class="mx-auto flex min-h-screen w-[900px] min-w-[900px] flex-col bg-white pt-[14px] font-sans text-gray-900">
+  <header>
+    <div class="flex h-16 items-center justify-between px-4">
+      <a href="#" class="inline-flex items-center" aria-label="MoySklad home">
+        <img src="logo.png" alt="МойСклад" class="h-[31px] w-auto">
+      </a>
+
+      <button
+        type="button"
+        data-modal-target="add-data-modal"
+        data-modal-toggle="add-data-modal"
+        class="inline-flex items-center gap-1.5 rounded-lg bg-blue-700 px-2.5 py-1.5 text-sm font-medium text-white hover:bg-blue-800 focus:outline-none focus:ring-4 focus:ring-blue-300"
+      >
+        <svg class="h-4 w-4" aria-hidden="true" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5 2.5h6l4 4v11H5v-15Z" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/>
+          <path d="M11 2.5v4h4M10 9v5M7.5 11.5h5" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Add data
+      </button>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <div class="relative overflow-x-auto">
+      <table class="w-full table-fixed text-left text-sm text-gray-500">
+        <caption class="sr-only">Transactions</caption>
+        <colgroup>
+          <col class="w-[42%]">
+          <col class="w-[21%]">
+          <col class="w-[17%]">
+          <col class="w-[20%]">
+        </colgroup>
+        <thead class="bg-gray-50 text-xs uppercase text-gray-700">
+          <tr>
+            <th scope="col" class="px-6 py-3 font-bold tracking-wide">Transaction</th>
+            <th scope="col" class="px-6 py-3 font-bold tracking-wide">Date &amp; time</th>
+            <th scope="col" class="px-6 py-3 font-bold tracking-wide">Amount</th>
+            <th scope="col" class="px-6 py-3 font-bold tracking-wide">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-b border-gray-200 bg-white">
+            <th scope="row" class="whitespace-nowrap px-6 py-4 font-normal text-gray-900">
+              Payment from <span class="font-semibold">Bonnie Green</span>
+            </th>
+            <td class="px-6 py-4 text-gray-500">Apr 23, 2021</td>
+            <td class="px-6 py-4 font-semibold text-gray-500">$2300</td>
+            <td class="px-6 py-4">
+              <span class="rounded-md bg-[#8fbe91] px-2 py-0.5 text-sm font-medium text-[#087319]">Completed</span>
+            </td>
+          </tr>
+          <tr class="border-b border-gray-200 bg-white">
+            <th scope="row" class="whitespace-nowrap px-6 py-4 font-normal text-gray-900">
+              Payment refund to <span class="font-semibold">#00910</span>
+            </th>
+            <td class="px-6 py-4 text-gray-500">Apr 23, 2021</td>
+            <td class="px-6 py-4 font-semibold text-gray-500">-$670</td>
+            <td class="px-6 py-4">
+              <span class="rounded-md bg-[#8fbe91] px-2 py-0.5 text-sm font-medium text-[#087319]">Completed</span>
+            </td>
+          </tr>
+          <tr class="border-b border-gray-200 bg-white">
+            <th scope="row" class="whitespace-nowrap px-6 py-4 font-normal text-gray-900">
+              Payment failed from <span class="font-semibold">#087651</span>
+            </th>
+            <td class="px-6 py-4 text-gray-500">Apr 18, 2021</td>
+            <td class="px-6 py-4 font-semibold text-gray-500">$234</td>
+            <td class="px-6 py-4">
+              <span class="rounded-md bg-[#fde2e2] px-2 py-0.5 text-sm font-medium text-[#c45454]">Cancelled</span>
+            </td>
+          </tr>
+          <tr class="border-b border-gray-200 bg-white">
+            <th scope="row" class="whitespace-nowrap px-6 py-4 font-normal text-gray-900">
+              Payment from <span class="font-semibold">Lara Byrd</span>
+            </th>
+            <td class="px-6 py-4 text-gray-500">Apr 15, 2021</td>
+            <td class="px-6 py-4 font-semibold text-gray-500">$5000</td>
+            <td class="px-6 py-4">
+              <span class="rounded-md bg-[#ede9fe] px-2 py-0.5 text-sm font-medium text-[#8b5bd1]">In progress</span>
+            </td>
+          </tr>
+          <tr class="border-b border-gray-200 bg-white">
+            <th scope="row" class="whitespace-nowrap px-6 py-4 font-normal text-gray-900">
+              Payment from <span class="font-semibold">Jese Leos</span>
+            </th>
+            <td class="px-6 py-4 text-gray-500">Apr 15, 2021</td>
+            <td class="px-6 py-4 font-semibold text-gray-500">$2300</td>
+            <td class="px-6 py-4">
+              <span class="rounded-md bg-[#8fbe91] px-2 py-0.5 text-sm font-medium text-[#087319]">Completed</span>
+            </td>
+          </tr>
+          <tr class="border-b border-gray-200 bg-white">
+            <th scope="row" class="whitespace-nowrap px-6 py-4 font-normal text-gray-900">
+              Payment from <span class="font-semibold">THEMSBERG LLC</span>
+            </th>
+            <td class="px-6 py-4 text-gray-500">Apr 11, 2021</td>
+            <td class="px-6 py-4 font-semibold text-gray-500">$560</td>
+            <td class="px-6 py-4">
+              <span class="rounded-md bg-[#8fbe91] px-2 py-0.5 text-sm font-medium text-[#087319]">Completed</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="mt-8 px-5 py-4 text-center text-xs text-gray-400">
+    © 2007-2024 ООО &quot;Логнекс&quot;
+  </footer>
+</div>
+
+<div
+  id="add-data-modal"
+  tabindex="-1"
+  aria-hidden="true"
+  class="fixed left-0 right-0 top-0 z-50 hidden h-[calc(100%-1rem)] max-h-full w-full items-center justify-center overflow-y-auto overflow-x-hidden md:inset-0"
+>
+  <div class="relative max-h-full w-full max-w-sm p-4">
+    <div class="relative rounded bg-white shadow">
+      <div class="flex items-center justify-between border-b border-gray-200 px-5 py-4">
+        <h2 class="text-lg font-semibold text-gray-900">Add data</h2>
+        <button
+          type="button"
+          data-modal-hide="add-data-modal"
+          class="ms-auto inline-flex h-7 w-7 items-center justify-center rounded bg-transparent text-sm text-gray-400 hover:bg-gray-100 hover:text-gray-900"
+        >
+          <svg class="h-3 w-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
+            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"/>
+          </svg>
+          <span class="sr-only">Close modal</span>
+        </button>
+      </div>
+
+      <form class="space-y-4 p-5">
+        <div>
+          <label for="transaction" class="mb-2 block text-sm font-medium text-gray-900">Transaction</label>
+          <input
+            type="text"
+            id="transaction"
+            name="transaction"
+            placeholder="Payment from Customer"
+            required
+            class="block w-full rounded border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 placeholder-gray-400 focus:border-blue-500 focus:ring-blue-500"
+          >
+        </div>
+
+        <div>
+          <label for="amount" class="mb-2 block text-sm font-medium text-gray-900">Amount</label>
+          <input
+            type="number"
+            id="amount"
+            name="amount"
+            placeholder="$ 100"
+            required
+            class="block w-full rounded border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 placeholder-gray-400 focus:border-blue-500 focus:ring-blue-500"
+          >
+        </div>
+
+        <button
+          type="submit"
+          class="w-full rounded bg-blue-700 px-5 py-2.5 text-center text-sm font-medium uppercase text-white hover:bg-blue-800 focus:outline-none focus:ring-4 focus:ring-blue-300"
+        >
+          Add
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

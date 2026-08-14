@@ -90,6 +90,32 @@ describe('ContragentModal', () => {
     expect(screen.getByText('КПП должен содержать ровно 9 цифр')).toBeInTheDocument();
   });
 
+  it('проверяет обязательные поля при отправке пустой формы', () => {
+    const { onSave } = renderModal();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Сохранить' }));
+
+    expect(onSave).not.toHaveBeenCalled();
+    expect(screen.getByText('Укажите наименование')).toBeInTheDocument();
+    expect(screen.getByText('Укажите адрес')).toBeInTheDocument();
+    expect(screen.getByText('ИНН должен содержать ровно 11 цифр')).toBeInTheDocument();
+    expect(screen.getByText('КПП должен содержать ровно 9 цифр')).toBeInTheDocument();
+  });
+
+  it('не принимает буквы в ИНН и КПП правильной длины', () => {
+    const { onSave } = renderModal();
+
+    fireEvent.change(screen.getByLabelText('Наименование'), { target: { value: 'ООО «Тест»' } });
+    fireEvent.change(screen.getByLabelText('ИНН'), { target: { value: '1234567890A' } });
+    fireEvent.change(screen.getByLabelText('Адрес'), { target: { value: 'г. Казань' } });
+    fireEvent.change(screen.getByLabelText('КПП'), { target: { value: '12345678A' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Сохранить' }));
+
+    expect(onSave).not.toHaveBeenCalled();
+    expect(screen.getByText('ИНН должен содержать ровно 11 цифр')).toBeInTheDocument();
+    expect(screen.getByText('КПП должен содержать ровно 9 цифр')).toBeInTheDocument();
+  });
+
   it('сообщает родителю об отмене без сохранения', () => {
     const { onSave, onCancel } = renderModal({ contragent });
 

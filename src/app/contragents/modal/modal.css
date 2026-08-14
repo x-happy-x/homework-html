@@ -1,0 +1,21 @@
+.contragent-modal__panel {
+  animation: contragent-modal-open 150ms ease-out;
+}
+
+@keyframes contragent-modal-open {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contragent-modal__panel {
+    animation: none;
+  }
+}
